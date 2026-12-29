@@ -1,0 +1,66 @@
+[
+    {
+        "highlights": [
+            "9 dbt models (staging, intermediate, star-schema marts) plus an SCD Type 2 customer snapshot, verified end to end on clean seed data",
+            "35 data tests: unique, not_null, relationships, accepted_values contracts plus singular anomaly checks for negative amounts, future dates, duplicate business keys, revenue spikes, and volume drops",
+            "Python quality gate exits 0 on clean data and 1 on an injected bad load, naming all 9 violated contracts in a written report",
+            "Static HTML dashboard generated from the marts (KPIs, daily revenue, data-quality results) with no external CDNs"
+        ],
+        "id": "lakehouse-quality-gate",
+        "links": {
+            "repo": "https://github.com/charanvmus/lakehouse-quality-gate"
+        },
+        "summary": "A dbt and DuckDB pipeline with staging, intermediate, and star-schema mart models, an SCD Type 2 snapshot, and 35 data tests behind a Python quality gate that passes clean data and fails bad loads with a named list of violations. It runs locally on synthetic data, so it does not prove anything about a production Azure or Databricks deployment.",
+        "tech": [
+            "dbt",
+            "DuckDB",
+            "Python",
+            "SQL",
+            "Airflow"
+        ],
+        "title": "Lakehouse Quality Gate"
+    },
+    {
+        "highlights": [
+            "10 original technical docs chunked into 30 section-aware chunks with stable citation ids (doc, section, chunk number)",
+            "Measured eval on 34 labeled questions (29 answerable, 5 unanswerable): hit@5 1.0, MRR 0.9724, citation accuracy 0.9655, refusal accuracy 0.9706, with thresholds tuned on the same set",
+            "Refusal logic returns 'not enough evidence in the corpus' with the failing evidence signal instead of guessing on off-corpus questions",
+            "FastAPI backend (/health, /ask, /search) with a static no-CDN web UI, covered by 19 passing pytest tests"
+        ],
+        "id": "cited-answer-engine",
+        "links": {
+            "repo": "https://github.com/charanvmus/cited-answer-engine"
+        },
+        "summary": "Hybrid-search RAG over 10 bundled technical docs: BM25 plus TF-IDF vector search fused with reciprocal rank fusion, extractive answers that cite the exact chunk behind every sentence, and refusal when retrieval evidence is too weak. It uses no LLM and no external API keys, so it cannot answer outside its small corpus or match paraphrases with no shared vocabulary.",
+        "tech": [
+            "Python",
+            "FastAPI",
+            "BM25",
+            "TF-IDF",
+            "pytest"
+        ],
+        "title": "Cited Answer Engine"
+    },
+    {
+        "highlights": [
+            "14 backend tests pass (MockMvc integration, JWT unit, service mocks, JPA repository on H2): 401 unauthenticated, 403 viewer-create, validation field errors, trigger-to-SUCCEEDED and simulated-failure-to-FAILED flows with audit entries",
+            "Live demo verified: operator login, run triggered as QUEUED and progressed to SUCCEEDED with step logs, 7 SSE run events received, audit log recorded logins and the trigger",
+            "Flyway migrations own the schema (Postgres in Docker Compose, same migrations on H2 for dev/tests); DTOs, Bean Validation, clean error JSON, and pagination on list endpoints",
+            "React + TypeScript frontend (login, pipelines CRUD, live runs, audit view) builds clean with tsc strict + Vite; Docker Compose path provided but not run in the verification environment"
+        ],
+        "id": "pipeline-operations-console",
+        "links": {
+            "repo": "https://github.com/charanvmus/pipeline-operations-console"
+        },
+        "summary": "Full-stack console for managing data pipelines: Spring Boot REST API with JWT role-based auth (ADMIN/OPERATOR/VIEWER), an audit log of every mutating action, and simulated job runs whose live status streams to a React UI over Server-Sent Events. Job execution is simulated in-process, so it does not run real Airflow or Databricks jobs, and the seeded demo auth is not production SSO.",
+        "tech": [
+            "Java",
+            "Spring Boot",
+            "React",
+            "TypeScript",
+            "PostgreSQL",
+            "Docker"
+        ],
+        "title": "Pipeline Operations Console"
+    }
+]
